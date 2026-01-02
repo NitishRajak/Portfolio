@@ -1,0 +1,473 @@
+import { useState, useEffect } from "react";
+import { Mail, Phone, MapPin, ExternalLink, Github, Linkedin, ChevronDown, Code2, Briefcase, GraduationCap, Layers, Sparkles } from "lucide-react";
+
+const Index = () => {
+  const [activeSection, setActiveSection] = useState("hero");
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document.querySelectorAll("section[id]").forEach((section) => {
+      observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const skills = [
+    "React.js", "Next.js", "React Native", "Redux Toolkit",
+    "Tailwind CSS", "HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript"
+  ];
+
+  const projects = [
+    {
+      title: "Housebuild",
+      description: "A web app for managing construction projects with features for tracking progress, materials, and budgeting.",
+      gradient: "from-primary to-secondary",
+    },
+    {
+      title: "Rentisity",
+      description: "A property rental platform enabling landlords and tenants to connect, manage listings, and handle bookings seamlessly.",
+      gradient: "from-secondary to-accent",
+    },
+    {
+      title: "EnergyFix",
+      description: "A service-based website for booking and managing electrical maintenance and repair services.",
+      gradient: "from-accent to-primary",
+    },
+    {
+      title: "Lockgate Mobile App",
+      description: "A boating management app that helps users manage boats, track trips, and access real-time boating information.",
+      gradient: "from-primary via-secondary to-accent",
+    },
+  ];
+
+  const experiences = [
+    {
+      company: "Intosoft Pvt. Ltd.",
+      role: "Frontend Developer",
+      period: "Sep 2022 - Present",
+      points: [
+        "Develop and maintain responsive web applications using React, Next.js, and Tailwind CSS",
+        "Optimize application performance and SEO using modern development practices",
+        "Collaborate with designers and backend developers to build user-friendly interfaces",
+      ],
+    },
+    {
+      company: "Novelty Technology",
+      role: "Frontend Developer Intern",
+      period: "Mar 2022 - Sep 2022",
+      points: [
+        "Assisted in developing and maintaining responsive web interfaces using React.js",
+        "Collaborated with senior developers to implement UI components",
+        "Enhanced project success rates by 10% through cross-functional collaboration",
+      ],
+    },
+  ];
+
+  const navItems = [
+    { id: "hero", label: "Home", icon: Sparkles },
+    { id: "about", label: "About", icon: Code2 },
+    { id: "experience", label: "Experience", icon: Briefcase },
+    { id: "projects", label: "Projects", icon: Layers },
+    { id: "contact", label: "Contact", icon: Mail },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground relative overflow-x-hidden">
+      {/* Noise overlay */}
+      <div className="noise-overlay" />
+      
+      {/* Animated background gradient */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          background: `
+            radial-gradient(800px circle at ${mousePosition.x}px ${mousePosition.y}px, 
+              hsl(160 100% 50% / 0.06), 
+              transparent 40%
+            )
+          `,
+        }}
+      />
+      
+      {/* Grid pattern */}
+      <div className="fixed inset-0 grid-pattern opacity-30 pointer-events-none z-0" />
+      
+      {/* Floating orbs */}
+      <div className="fixed top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-[100px] animate-float pointer-events-none" />
+      <div className="fixed bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-float-delayed pointer-events-none" />
+      <div className="fixed top-1/2 left-1/2 w-64 h-64 bg-accent/5 rounded-full blur-[80px] animate-pulse-glow pointer-events-none" />
+
+      {/* Navigation */}
+      <nav className="fixed right-8 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-4">
+        {navItems.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={`group flex items-center gap-3 p-2 rounded-full transition-all duration-300 ${
+              activeSection === item.id
+                ? "bg-primary/20 text-primary"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <item.icon className="w-5 h-5" />
+            <span className={`text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap ${
+              activeSection === item.id ? "opacity-100" : ""
+            }`}>
+              {item.label}
+            </span>
+          </a>
+        ))}
+      </nav>
+
+      {/* Mobile Navigation */}
+      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 lg:hidden">
+        <div className="glass-card flex gap-2 p-2">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`p-3 rounded-xl transition-all duration-300 ${
+                activeSection === item.id
+                  ? "bg-primary/20 text-primary"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <item.icon className="w-5 h-5" />
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="hero" className="min-h-screen flex items-center justify-center relative px-6">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          {/* Decorative elements */}
+          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full border border-primary/20 animate-spin-slow" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full border border-secondary/10 animate-spin-slow" style={{ animationDirection: 'reverse' }} />
+          
+          <div className="animate-slide-up">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-8">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              Available for new opportunities
+            </span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 animate-slide-up-delayed">
+            <span className="block text-foreground">Hi, I'm</span>
+            <span className="gradient-text neon-text">Nitish Kumar</span>
+          </h1>
+          
+          <div className="animate-slide-up-delayed-2">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-4 font-mono">
+              <span className="text-primary">{"<"}</span>
+              Frontend Developer
+              <span className="text-primary">{" />"}</span>
+            </p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
+              Crafting responsive, efficient applications with React, Next.js & React Native.
+              Turning ideas into seamless digital experiences.
+            </p>
+          </div>
+          
+          <div className="flex flex-wrap justify-center gap-4 animate-fade-in-scale" style={{ animationDelay: '0.6s' }}>
+            <a
+              href="#projects"
+              className="group relative px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold overflow-hidden transition-transform hover:scale-105"
+            >
+              <span className="relative z-10">View My Work</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
+            </a>
+            <a
+              href="#contact"
+              className="px-8 py-4 glass-card glow-border text-foreground rounded-xl font-semibold hover:bg-muted/50 transition-all"
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+        
+        {/* Scroll indicator */}
+        <a
+          href="#about"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors animate-bounce"
+        >
+          <span className="text-sm font-medium">Scroll</span>
+          <ChevronDown className="w-5 h-5" />
+        </a>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="min-h-screen flex items-center py-24 px-6 relative">
+        <div className="max-w-6xl mx-auto w-full">
+          <div className="flex items-center gap-4 mb-16">
+            <Code2 className="w-8 h-8 text-primary" />
+            <h2 className="text-3xl md:text-4xl font-bold gradient-text">About Me</h2>
+            <div className="flex-1 h-px bg-gradient-to-r from-primary/50 to-transparent" />
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                I'm a dedicated <span className="text-primary font-semibold">Frontend Developer</span> based in Kathmandu, Nepal, 
+                with a passion for creating responsive and efficient web applications.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Currently expanding my expertise in <span className="text-secondary font-semibold">Node.js</span> to become 
+                a versatile Full-Stack Developer. I believe in writing clean, maintainable code and building 
+                user-centric interfaces that make a real difference.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                With a <span className="text-accent font-semibold">Bachelor's degree in Information Technology</span> from 
+                Coventry University, UK, I combine academic knowledge with practical experience to deliver 
+                high-quality solutions.
+              </p>
+              
+              <div className="flex items-center gap-4 pt-4">
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 glass-card glow-border rounded-xl text-muted-foreground hover:text-primary transition-colors"
+                >
+                  <Github className="w-6 h-6" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 glass-card glow-border rounded-xl text-muted-foreground hover:text-primary transition-colors"
+                >
+                  <Linkedin className="w-6 h-6" />
+                </a>
+              </div>
+            </div>
+            
+            <div className="glass-card p-8 rounded-2xl glow-border">
+              <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-primary" />
+                Technical Arsenal
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                {skills.map((skill, index) => (
+                  <span
+                    key={skill}
+                    className="skill-tag"
+                    style={{ animationDelay: `${index * 0.1}s` }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="min-h-screen flex items-center py-24 px-6 relative">
+        <div className="max-w-6xl mx-auto w-full">
+          <div className="flex items-center gap-4 mb-16">
+            <Briefcase className="w-8 h-8 text-primary" />
+            <h2 className="text-3xl md:text-4xl font-bold gradient-text">Experience</h2>
+            <div className="flex-1 h-px bg-gradient-to-r from-primary/50 to-transparent" />
+          </div>
+          
+          <div className="space-y-8">
+            {experiences.map((exp, index) => (
+              <div
+                key={exp.company}
+                className="glass-card p-8 rounded-2xl glow-border relative overflow-hidden group"
+              >
+                <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary via-secondary to-accent" />
+                
+                <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                  <div>
+                    <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                      {exp.role}
+                    </h3>
+                    <p className="text-lg text-primary font-medium">{exp.company}</p>
+                  </div>
+                  <span className="text-muted-foreground font-mono text-sm mt-2 md:mt-0">
+                    {exp.period}
+                  </span>
+                </div>
+                
+                <ul className="space-y-3">
+                  {exp.points.map((point, i) => (
+                    <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          
+          {/* Education */}
+          <div className="mt-16">
+            <div className="flex items-center gap-4 mb-8">
+              <GraduationCap className="w-6 h-6 text-secondary" />
+              <h3 className="text-2xl font-bold text-foreground">Education</h3>
+            </div>
+            
+            <div className="glass-card p-8 rounded-2xl glow-border">
+              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                <div>
+                  <h4 className="text-xl font-bold text-foreground">
+                    Bachelor in Information Technology
+                  </h4>
+                  <p className="text-lg text-secondary font-medium">Coventry University, United Kingdom</p>
+                </div>
+                <span className="text-muted-foreground font-mono text-sm mt-2 md:mt-0">
+                  Sep 2018 - Oct 2021
+                </span>
+              </div>
+              <p className="text-muted-foreground">
+                Thesis on "Online Food Ordering App" - Explored modern web technologies 
+                and user experience design principles.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="min-h-screen flex items-center py-24 px-6 relative">
+        <div className="max-w-6xl mx-auto w-full">
+          <div className="flex items-center gap-4 mb-16">
+            <Layers className="w-8 h-8 text-primary" />
+            <h2 className="text-3xl md:text-4xl font-bold gradient-text">Featured Projects</h2>
+            <div className="flex-1 h-px bg-gradient-to-r from-primary/50 to-transparent" />
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project, index) => (
+              <div
+                key={project.title}
+                className="group glass-card rounded-2xl overflow-hidden glow-border hover:scale-[1.02] transition-transform duration-300"
+              >
+                <div className={`h-2 bg-gradient-to-r ${project.gradient}`} />
+                <div className="p-8">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-2xl font-bold text-foreground group-hover:gradient-text transition-all">
+                      {project.title}
+                    </h3>
+                    <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="min-h-screen flex items-center py-24 px-6 relative">
+        <div className="max-w-4xl mx-auto w-full text-center">
+          <div className="inline-flex items-center gap-4 mb-8">
+            <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary/50" />
+            <Mail className="w-8 h-8 text-primary" />
+            <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary/50" />
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <span className="gradient-text">Let's Build</span>
+            <br />
+            <span className="text-foreground">Something Amazing</span>
+          </h2>
+          
+          <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+            I'm currently open to new opportunities and exciting projects. 
+            Whether you have a question or just want to say hi, feel free to reach out!
+          </p>
+          
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
+            <a
+              href="mailto:nitishrajak.rj@gmail.com"
+              className="group flex items-center gap-3 px-6 py-4 glass-card glow-border rounded-xl hover:bg-muted/50 transition-all"
+            >
+              <Mail className="w-5 h-5 text-primary" />
+              <span className="text-foreground group-hover:text-primary transition-colors">
+                nitishrajak.rj@gmail.com
+              </span>
+            </a>
+            
+            <a
+              href="tel:+9779817801028"
+              className="group flex items-center gap-3 px-6 py-4 glass-card glow-border rounded-xl hover:bg-muted/50 transition-all"
+            >
+              <Phone className="w-5 h-5 text-primary" />
+              <span className="text-foreground group-hover:text-primary transition-colors">
+                +977 9817801028
+              </span>
+            </a>
+          </div>
+          
+          <div className="flex items-center justify-center gap-2 text-muted-foreground">
+            <MapPin className="w-4 h-4" />
+            <span>Kathmandu, Nepal</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 border-t border-border/50">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-muted-foreground text-sm">
+            © {new Date().getFullYear()} Nitish Kumar Rajak. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href="mailto:nitishrajak.rj@gmail.com"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
